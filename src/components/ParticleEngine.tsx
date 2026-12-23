@@ -257,18 +257,25 @@ export const ParticleEngine: React.FC<ParticleEngineProps> = ({
       ctx.rotate(p.rotation);
       ctx.fillStyle = p.color;
 
+      const useGlow = width >= 768;
       if (p.shape === 'heart') {
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 10;
+        if (useGlow) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+        }
         drawHeartPath(ctx, p.size);
         ctx.fill();
       } else if (p.shape === 'pixel') {
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
+        if (useGlow) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+        }
         ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
       } else if (p.shape === 'spark') {
-        ctx.shadowColor = '#FFF5F8';
-        ctx.shadowBlur = 10;
+        if (useGlow) {
+          ctx.shadowColor = '#FFF5F8';
+          ctx.shadowBlur = 10;
+        }
         const r = p.size * 0.9;
         ctx.beginPath();
         ctx.moveTo(0, -r * 1.4);
@@ -282,8 +289,10 @@ export const ParticleEngine: React.FC<ParticleEngineProps> = ({
         ctx.closePath();
         ctx.fill();
       } else {
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 9;
+        if (useGlow) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 9;
+        }
         ctx.beginPath();
         ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
         ctx.fill();

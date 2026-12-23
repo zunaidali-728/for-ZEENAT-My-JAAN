@@ -174,7 +174,7 @@ export const ProposalSection: React.FC<ProposalSectionProps> = ({
   return (
     <section
       aria-label="The Proposal"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-28 pt-20 text-center sm:px-8 sm:py-24 sm:pb-32"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-20 pt-16 text-center sm:px-8 sm:pb-24 sm:pt-20"
     >
       {/* Gathering heart particle formation */}
       <canvas
@@ -258,9 +258,10 @@ export const ProposalSection: React.FC<ProposalSectionProps> = ({
           initial={{ scale: 0.72, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="my-2"
+          className="my-0 sm:my-2"
         >
-          <HeartAnimation size="md" intensity="radiant" withOrbit />
+          <HeartAnimation size="sm" intensity="radiant" withOrbit className="sm:hidden" />
+          <HeartAnimation size="md" intensity="radiant" withOrbit className="hidden sm:flex" />
         </motion.div>
 
         <AnimatePresence mode="wait">
@@ -325,14 +326,14 @@ export const ProposalSection: React.FC<ProposalSectionProps> = ({
                   scale: step >= 3 ? 1 : 0.94,
                 }}
                 transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-7 flex w-full flex-col items-center sm:mt-8"
+                className="mt-4 flex w-full flex-col items-center sm:mt-7"
               >
-                <h2 className="flex flex-wrap items-center justify-center gap-2.5 text-balance px-2 font-script text-[2.95rem] leading-[1.22] text-neon-pink min-[390px]:text-5xl sm:gap-3.5 sm:text-7xl md:text-[5.4rem]">
+                <h2 className="flex flex-wrap items-center justify-center gap-2.5 text-balance px-2 font-script text-[2.85rem] leading-[1.2] text-neon-pink min-[390px]:text-5xl sm:gap-3.5 sm:text-7xl md:text-[5rem]">
                   <span>{proposal.question.replace('♥', '').trim()}</span>
-                  <NeonOutlineHeart size={44} className="shrink-0 translate-y-0.5 sm:scale-125" />
+                  <NeonOutlineHeart size={42} className="shrink-0 translate-y-0.5 sm:scale-125" />
                 </h2>
 
-                <div className="mt-9 flex w-full max-w-md flex-col items-center justify-center gap-3.5 sm:mt-10 sm:flex-row sm:gap-4">
+                <div className="mt-6 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-4">
                   <button
                     type="button"
                     onClick={handleYes}

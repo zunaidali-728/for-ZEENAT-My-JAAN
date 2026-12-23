@@ -173,7 +173,7 @@ export const CelebrationSection: React.FC<CelebrationSectionProps> = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.9 }}
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-28 pt-20 text-center sm:px-8 sm:py-24 sm:pb-32"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-20 pt-16 text-center sm:px-8 sm:pb-24 sm:pt-20"
     >
       {/* Radiant pink screen glow */}
       <div
@@ -222,7 +222,8 @@ export const CelebrationSection: React.FC<CelebrationSectionProps> = ({
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.95, type: 'spring', stiffness: 120, damping: 14 }}
         >
-          <HeartAnimation size="lg" intensity="finale" withOrbit />
+          <HeartAnimation size="sm" intensity="finale" withOrbit className="sm:hidden" />
+          <HeartAnimation size="md" intensity="finale" withOrbit className="hidden sm:flex" />
         </motion.div>
 
         <motion.div
@@ -258,7 +259,7 @@ export const CelebrationSection: React.FC<CelebrationSectionProps> = ({
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.05 }}
-          className="my-7 h-px w-32 bg-gradient-to-r from-transparent via-romantic-champagne/80 to-transparent"
+          className="my-5 h-px w-32 bg-gradient-to-r from-transparent via-romantic-champagne/80 to-transparent sm:my-7"
         />
 
         <motion.p
@@ -276,7 +277,7 @@ export const CelebrationSection: React.FC<CelebrationSectionProps> = ({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.45 }}
-          className="mt-10 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
+          className="mt-6 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-4"
         >
           <button
             type="button"

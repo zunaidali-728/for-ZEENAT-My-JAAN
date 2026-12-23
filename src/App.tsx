@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import type { SectionId } from './types/proposal';
 import { ParticleEngine, type ParticleMode } from './components/ParticleEngine';
@@ -28,6 +28,43 @@ export function App() {
 
   // Pause global ambient music cleanly when cinematic video audio plays unmuted
   const [storyAudioActive, setStoryAudioActive] = useState(false);
+
+  // Auto smooth-scroll to keep the active chapter centered when the screen rotates or shifts
+  useEffect(() => {
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
+    let timer = 0;
+
+    const recenter = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        // Ignore tiny mobile browser address-bar height jitter
+        if (Math.abs(w - lastW) > 40 || Math.abs(h - lastH) > 120) {
+          lastW = w;
+          lastH = h;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 180);
+    };
+
+    const onOrient = () => {
+      window.setTimeout(() => {
+        lastW = window.innerWidth;
+        lastH = window.innerHeight;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 220);
+    };
+
+    window.addEventListener('resize', recenter);
+    window.addEventListener('orientationchange', onOrient);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('resize', recenter);
+      window.removeEventListener('orientationchange', onOrient);
+    };
+  }, []);
 
   const triggerBurst = useCallback((origin?: { x: number; y: number }) => {
     setBurstOrigin(origin ?? { x: 0.5, y: 0.48 });

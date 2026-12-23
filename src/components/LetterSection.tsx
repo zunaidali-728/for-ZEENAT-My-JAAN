@@ -85,7 +85,7 @@ export const LetterSection: React.FC<LetterSectionProps> = ({ onContinue, onBurs
   return (
     <section
       aria-label="A Letter From My Heart"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-28 pt-20 sm:px-8 sm:py-24 sm:pb-32"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20"
     >
       <BokehHeartsLayer variant="subtle" />
 
@@ -95,7 +95,7 @@ export const LetterSection: React.FC<LetterSectionProps> = ({ onContinue, onBurs
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85 }}
-          className="mb-10 text-center"
+          className="mb-5 text-center sm:mb-8"
         >
           <span className="mb-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-romantic-champagne/80">
             <Sparkles className="h-3 w-3" />
@@ -214,7 +214,7 @@ export const LetterSection: React.FC<LetterSectionProps> = ({ onContinue, onBurs
               className="relative w-full"
             >
               {/* Main neon-bordered letter card matching Panel 5 */}
-              <article className="border-neon-pink relative w-full rounded-[1.8rem] bg-[#14050e]/82 px-5 py-9 backdrop-blur-xl sm:px-12 sm:py-12">
+              <article className="border-neon-pink relative w-full rounded-[1.8rem] bg-[#14050e]/82 px-5 py-6 backdrop-blur-xl sm:px-11 sm:py-9">
                 {/* Decorative corner neon-outline hearts */}
                 <NeonOutlineHeart
                   size={24}
@@ -233,7 +233,7 @@ export const LetterSection: React.FC<LetterSectionProps> = ({ onContinue, onBurs
                   </h3>
                 </div>
 
-                <div className="mt-6 min-h-[10rem] space-y-5 text-center font-serif text-[1.06rem] italic leading-[1.8] text-romantic-cream/92 sm:mt-7 sm:min-h-[11rem] sm:text-[1.24rem] sm:leading-[1.9]">
+                <div className="mt-4 min-h-[7rem] space-y-3.5 text-center font-serif text-[0.98rem] italic leading-[1.68] text-romantic-cream/92 sm:mt-6 sm:space-y-4 sm:text-[1.16rem] sm:leading-[1.8]">
                   {visibleParagraphs.map((para, idx) => (
                     <p key={idx} className="whitespace-pre-wrap">
                       {para}
@@ -275,7 +275,7 @@ export const LetterSection: React.FC<LetterSectionProps> = ({ onContinue, onBurs
                   )}
                 </AnimatePresence>
 
-                <div className="mt-9 flex justify-center">
+                <div className="mt-5 flex justify-center sm:mt-7">
                   <button
                     type="button"
                     onClick={onContinue}

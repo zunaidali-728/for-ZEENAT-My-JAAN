@@ -43,7 +43,7 @@ export const SecretEntrance: React.FC<SecretEntranceProps> = ({ onUnlocked }) =>
   return (
     <section
       aria-label="A Secret World"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-16 pt-20 sm:px-6 sm:py-20"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-4 pb-8 pt-16 sm:px-6 sm:py-16"
     >
       {/* Floating blurred 3D crimson bokeh hearts matching UI reference Panel 1 */}
       <BokehHeartsLayer variant="entrance" />
@@ -159,7 +159,7 @@ export const SecretEntrance: React.FC<SecretEntranceProps> = ({ onUnlocked }) =>
           key={shakeKey}
           animate={error ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
           transition={{ duration: 0.4 }}
-          className="mt-7 w-full rounded-[1.5rem] border border-romantic-rose/28 bg-[#12040c]/72 p-5 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(255,61,130,0.14)] sm:p-6"
+          className="mt-5 w-full rounded-[1.5rem] border border-romantic-rose/28 bg-[#12040c]/72 p-4 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(255,61,130,0.14)] sm:mt-7 sm:p-6"
         >
           <AnimatePresence mode="wait">
             {isUnlocked ? (
@@ -242,11 +242,11 @@ export const SecretEntrance: React.FC<SecretEntranceProps> = ({ onUnlocked }) =>
           </AnimatePresence>
         </motion.div>
 
-        <p className="mt-4 text-[11px] italic text-romantic-champagne/65">
+        <p className="mt-3 text-[11px] italic text-romantic-champagne/65 sm:mt-4">
           {security.hint}
         </p>
 
-        <p className="mt-6 flex items-center gap-2 text-[11px] tracking-wide text-romantic-blush/55">
+        <p className="mt-4 flex items-center gap-2 text-[11px] tracking-wide text-romantic-blush/55 sm:mt-6">
           <Heart className="h-2.5 w-2.5 fill-romantic-pink text-romantic-pink" />
           <span>Made with Love by {yourName}</span>
           <Heart className="h-2.5 w-2.5 fill-romantic-pink text-romantic-pink" />

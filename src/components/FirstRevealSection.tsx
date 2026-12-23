@@ -26,7 +26,7 @@ export const FirstRevealSection: React.FC<FirstRevealSectionProps> = ({ onContin
   return (
     <section
       aria-label="The First Revelation"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-5 pb-28 pt-20 text-center sm:px-8 sm:py-24 sm:pb-32"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-5 pb-20 pt-16 text-center sm:px-8 sm:pb-24 sm:pt-20"
     >
       {/* Subtle deep velvet radiance matching Panel 2 */}
       <div
@@ -77,7 +77,7 @@ export const FirstRevealSection: React.FC<FirstRevealSectionProps> = ({ onContin
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.55 }}
-          className="my-6 flex max-w-lg items-center justify-center gap-3 text-center"
+          className="my-4 flex max-w-lg items-center justify-center gap-3 text-center sm:my-6"
         >
           <Heart className="h-2.5 w-2.5 shrink-0 fill-romantic-pink text-romantic-pink" />
           <span className="text-balance font-serif text-base italic tracking-wide text-romantic-blush/90 sm:text-lg">
@@ -99,7 +99,7 @@ export const FirstRevealSection: React.FC<FirstRevealSectionProps> = ({ onContin
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.9 }}
-          className="mt-10 flex h-16 items-center justify-center"
+          className="mt-7 flex h-14 items-center justify-center sm:mt-10 sm:h-16"
         >
           <motion.button
             type="button"
